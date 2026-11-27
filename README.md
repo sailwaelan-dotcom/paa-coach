@@ -1,6 +1,22 @@
 # paa-coach — Système multi-agents ADK sur Google Cloud
 
 [![tests](https://github.com/sailwaelan-dotcom/paa-coach/actions/workflows/tests.yml/badge.svg)](https://github.com/sailwaelan-dotcom/paa-coach/actions/workflows/tests.yml)
+[![Google Cloud Professional Agentic Architect](https://img.shields.io/badge/Google_Cloud-Professional_Agentic_Architect-4285F4?style=flat&logo=googlecloud&logoColor=white)](https://www.credly.com/badges/2998e0a2-d881-4384-9b8b-753379f39c03)
+
+> **English Executive Summary** *(full French technical documentation follows below)*
+>
+> **paa-coach** is a production-hardened multi-agent system built in Python with **Google Agent Development Kit (`google-adk==2.13.0`)**: a root triage agent (`LlmAgent`), a bounded question-generation/verification loop (`LoopAgent` + `AgentTool`), an AST-only static code reviewer (never executes submitted code), and `McpToolset` connected to the official Google Developer Knowledge MCP server.
+>
+> - **Cloud Run + Security Posture (verified in production, Oct 29, 2026):** Deployed on Google Cloud Run behind **Identity-Aware Proxy (IAP)** with a least-privilege service account, **Model Armor** prompt/response filtering (jailbreak injection blocking verified), and **OpenTelemetry** tracing exported to Cloud Trace & Cloud Logging.
+> - **Verification & Eval Scorecard:**
+>   | Suite | Scope | Result |
+>   | :--- | :--- | :--- |
+>   | **Deterministic Unit Tests (`pytest`)** | Business rules, schema/option shuffling, `SequenceMatcher` anti-copy, AST static audit, callbacks, MCP headers | **69/69 passing** (CI green on every push, zero API key required) |
+>   | **Agent Trajectory Eval (`adk eval`)** | Routing & deterministic tool-call ordering on Vertex AI | **3/3 passing** (`tool_trajectory_avg_score = 1.0`) |
+>   | **Rubric Response Quality (`adk eval`)** | Question formatting, cited debriefing, system-prompt leak refusal, AST review accuracy (Gemini judge `≥ 0.8`) | **5/5 passing** (**8/8 total** `adk eval` cases green) |
+> - **Origin & Confidentiality:** Built to prepare for the **Google Cloud Professional Agentic Architect** certification ([Verified Credly Badge](https://www.credly.com/badges/2998e0a2-d881-4384-9b8b-753379f39c03), earned Nov 13, 2026). Contains zero exam questions or lab content.
+
+---
 
 **as_of** : 2026-11-13 · **Statut** : projet de démonstration, figé. Déployé et vérifié sur Cloud Run le 29/10/2026 (critères 0 à 6 de la [spécification](docs/specification.md)). Les outils sont couverts par 69 tests unitaires, le comportement des agents par 8 cas d'évaluation `adk eval` (section 5.2).
 
