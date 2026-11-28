@@ -69,7 +69,7 @@ Le nom du modèle est lu dans `PAA_MODEL`. L'agent qui code choisit l'identifian
 
 ```
 paa-coach/
-├── README.md                    # vitrine : quoi, pourquoi, schéma, lancer, déployer, sources
+├── README.md                    # présentation : quoi, pourquoi, schéma, lancer, déployer, sources
 ├── docs/specification.md        # ce document
 ├── docs/architecture.md         # schéma (Mermaid) des agents, outils et du state ; à écrire
 ├── reference/                   # existant : index.jsonl versionné, local/ exclu de Git
