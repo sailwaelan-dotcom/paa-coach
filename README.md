@@ -24,7 +24,7 @@ Un système multi-agents construit avec **Google Agent Development Kit (ADK 2.13
 
 **Origine** : je l'ai conçu pour préparer l'examen Google Cloud **« Professional Agentic Architect » (PAA)**, sorti à l'automne 2026, pour lequel il n'existait pas d'annales. Certification obtenue en novembre 2026 : examen écrit réussi le 12/11/2026 en centre d'examen, puis les deux labs pratiques. Le dépôt ne contient aucune question de l'examen ni aucun contenu des labs.
 
-**Méthode** : spécification et architecture rédigées par Souhail Chafai, code écrit par l'agent Antigravity, puis relu, corrigé et évalué avec Claude Code (tests unitaires, `adk eval`, vérifications en production).
+**Méthode (ingénierie agentique supervisée)** : cadrage, spécification, architecture, modèle de menaces et rubriques d'évaluation conçus et validés par Souhail Chafai ; implémentation accélérée par agents de code sous verrous mécaniques (69 tests unitaires en CI, 8/8 `adk eval`, vérifications sur Cloud Run).
 
 ---
 
